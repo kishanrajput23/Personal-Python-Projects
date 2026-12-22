@@ -1,19 +1,48 @@
 # Chess Game ♟️
 
-## What is this?
-A basic chess demonstration that sets up a board and provides simple move handling. It’s intended as a learning exercise on representing game state and implementing rules.
+A two-player chess game that runs in the terminal. The board is drawn as text after every move, captured pieces are listed, and each piece only accepts moves that follow its rules.
 
-## Features
-- Board initialization and display.
-- Simple move input and basic validation (may be partial).
-- Can be extended to include full rules, check/checkmate detection, GUI, or AI.
+## 📌 What you'll learn
+- Object-oriented programming: `Board`, `Square`, `Piece` and a class for each piece type (`Pawn`, `Rook`, `Knight`, `Bishop`, `Queen`, `King`)
+- Inheritance: every piece extends `Piece` and defines its own valid moves
+- Representing a game board with lists and coordinates
 
-**Main script:** `Chess Game.py`
+## 📌 Requirements
+- Python 3.10+ (standard library only)
 
-### How to run
-1. Run: `python "Chess Game.py"`
-2. Follow on-screen instructions to enter moves (example notation may vary).
+## 📌 How to run
+```bash
+cd "Chess Game"
+python "Chess Game.py"
+```
 
-## Summary
-This project is ideal for practicing data structures (board representation), rule-based checks and optionally integrating a GUI (Tkinter/Pygame) or implementing a simple AI opponent.
+## 📌 How to play
+Type a move as **`from to`** using board coordinates, for example:
+```
+White's move:e2 e4
+Black's move:e7 e5
+White's move:g1 f3
+```
+- Columns are `a`–`h` and rows are `1`–`8`, as shown around the board.
+- If a move isn't allowed, the same player is asked again.
+- Type `end` to quit.
 
+## 📌 Example board
+```
+8 |Rook ||Knig ||Bish ||Quee ||King ||Bish ||Knig ||Rook |
+7 |Pawn ||Pawn ||Pawn ||Pawn ||  B  ||Pawn ||Pawn ||Pawn |
+6 |  W  ||  B  ||  W  ||  B  ||  W  ||  B  ||  W  ||  B  |
+5 |  B  ||  W  ||  B  ||  W  ||Pawn ||  W  ||  B  ||  W  |
+4 |  W  ||  B  ||  W  ||  B  ||Pawn ||  B  ||  W  ||  B  |
+...
+     A      B      C      D      E      F      G      H
+```
+Empty squares show their colour: `W` (white) or `B` (black).
+
+## 📌 Limitations
+This is a learning project, so some chess rules aren't implemented: castling, en passant, pawn promotion, and checkmate/stalemate detection.
+
+## 📌 Ideas to extend
+- Implement the missing rules above
+- Add a simple computer opponent that picks a random valid move
+- Draw the board with `pygame` or Tkinter

@@ -1,76 +1,47 @@
-# Rock Paper Scissor Game🔥
+# Rock Paper Scissor Game ✊✋✌️
 
-- In the rock, paper and scissors game our goal is to create a command-line game where a user has the option to choose between rock, paper and scissors and if the user wins the score is added, and at the end when the user finishes the game, the score is shown to the user.
+Play Rock, Paper, Scissors against the computer in the terminal. There are two versions:
 
-## 📌Rock, Paper and Scissors Game with Python
+| Script | What it does |
+|---|---|
+| `rock_paper_scissor_game.py` | Play as many rounds as you like; scores are shown when you type `End` |
+| `main.py` | A single quick round using the letters `r`, `p` and `s` |
 
-- To create the Rock, Paper and Scissors game with Python, we need to take the user’s choice and then we need to compare it with the computer choice which is taken using the random module in Python from a list of choices, and if the user wins then the score will increase by 1:
+## 📌 What you'll learn
+- Random choices with `random.choice()` and `random.randint()`
+- Comparing choices with nested `if` / `elif`
+- Keeping score with variables
+- Validating user input
 
-### Code:
+## 📌 Requirements
+- Python 3.10+ (standard library only)
 
-    import random
+## 📌 How to run
+```bash
+cd "Rock Paper Scissor Game"
+python rock_paper_scissor_game.py
+```
+or, for a single round: `python main.py`
 
-    choices = ["Rock", "Paper", "Scissor"]
+## 📌 Example
+```
+Enter your choice (Rock/Paper/Scissor, or End to quit) rock
+You won... Rock smashes Scissor
+Enter your choice (Rock/Paper/Scissor, or End to quit) paper
+Its tie now...
+Enter your choice (Rock/Paper/Scissor, or End to quit) end
+The final scores are
+CPU Score 0
+Player Score 1
+```
 
-    player = False
-    cpu_score = 0
-    player_score = 0
+## 📌 How it works
+- The computer picks randomly from `["Rock", "Paper", "Scissor"]`.
+- Your answer is capitalised, so `rock`, `ROCK` and `Rock` all work (`scissors` is accepted too).
+- The rules: Rock smashes Scissor, Paper covers Rock, Scissor cuts Paper. The winner's score goes up by 1.
+- An invalid choice asks again instead of counting as a round.
 
-    while True:
-        player = input("Enter your choice ").capitalize()
-
-        computer = random.choice(choices)
-
-        if computer == player:
-            print("Its tie now...")
-
-        elif player == "Rock":
-            if computer == "Paper":
-                print("You lose...", computer, "covers", player)
-                cpu_score += 1
-
-            else:
-                print("You won...", player, "smashes", computer)
-                player_score += 1
-
-        elif player == "Paper":
-            if computer == "Rock":
-                print("You won...", player, "covers", computer)
-                player_score += 1
-        
-            else:
-                print("You lose...", computer, "cut", player)
-                cpu_score += 1
-
-        elif player == "Scissor":
-            if computer == "Paper":
-                print("You won...", player, "cut", computer)
-                player_score += 1
-
-            else:
-                print("You lose...", computer, "smashes", player)
-                cpu_score += 1
-
-        elif player == "End":
-            print("The final scores are ")
-            print(f"CPU Score {cpu_score}")
-            print(f"Player Score {player_score}")
-            break
-            
-            
-### Output:
-
-    Enter your choice rock
-    Its tie now...
-    Enter your choice paper
-    You won... Paper covers Rock
-    Enter your choice scissors
-    You lose... Rock smashes Scissors
-    Enter your choice end
-    The final scores are 
-    CPU Score 1
-    Player Score 1
-
-## 📌Summary
-
-- Creating these types of games will help a beginner to think logically. You can even use this idea to make your own game. In the end, creating these types of programs will help you create your algorithms, which is a very important skill for coding interviews and competitive programming.
+## 📌 Ideas to extend
+- Add "Lizard" and "Spock" (Rock Paper Scissors Lizard Spock)
+- Play "best of 5" and announce the overall winner
+- Store the rules in a dictionary instead of nested `if` statements

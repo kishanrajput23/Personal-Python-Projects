@@ -1,45 +1,38 @@
-# Alarm Clock🔥
+# Alarm Clock ⏰
 
-An alarm clock is a clock with a function that can be activated to ring at a time set in advance, used to wake someone up. Here a Python program to create an alarm clock with Python.
+A console alarm clock: enter a date and time, and when that moment arrives the script plays a song or ringtone of your choice (or beeps if you don't choose one).
 
-## 📌How to Create an Alarm Clock with Python?
+## 📌 What you'll learn
+- Parsing dates and times with `datetime.strptime`
+- Comparing `datetime` objects and waiting efficiently with `time.sleep`
+- Opening a file with the default app on Windows, macOS and Linux
 
-As the title suggests, our task here is to write a python script that creates an alarm clock. For this task, I will be using the DateTime, OS, Time module in Python to create an alarm clock.
+## 📌 Requirements
+- Python 3.10+ (standard library only)
 
-The DateTime and OS module comes pre-installed in the Python programming language so you can easily import it in your program. Now let’s see how to write a program to create an alarm with Python.
+## 📌 How to run
+```bash
+cd "Alarm Clock"
+python main.py
+```
 
-## 📌Alarm Clock with Python
+## 📌 Example
+```
+Enter the date (DD/MM/YYYY) = 25/12/2026
+Enter the time (HH:MM:SS, 24-hour format) = 07:30:00
+Enter the path of a song/ringtone (leave empty for a beep) = C:\Users\you\Music\alarm.mp3
+Alarm set for 25 December 2026 at 07:30:00. Keep this window open.
+Wake up! ⏰
+```
+> 💡 To test it, set the time one or two minutes from now.
 
-Before writing the program you should know that you also need an alarm tone which will ring at the time of the alarm. So you can download any alarm tune or you can use simple your music gallary songs. Now as we are ready with the libraries and the alarm song, let’s see how to write a program to create an alarm clock with Python:
+## 📌 How it works
+1. The date and time you type are combined and converted into a `datetime` object. Invalid input or a time in the past shows a clear message.
+2. If you entered a sound file, the script checks that it exists **before** waiting, so you don't find out about a typo when the alarm should ring.
+3. The script sleeps in one-second steps until the alarm time. This uses almost no CPU, unlike checking the clock in a tight loop.
+4. At the alarm time the song opens in your default music player (`os.startfile` on Windows, `open` on macOS, `xdg-open` on Linux), or the terminal bell rings five times.
 
-### Code:
-
-    import os
-    import datetime
-    import time
-
-    year, month, day = input("Enter the date = ").split("/")    #splitting input values by'/'
-
-    hour, minutes, second = input("Enter the Time = ").split(":")    #splitting input values by':'
-
-    shedule_date = datetime.date(int(day), int(month), int(year))    #converting input values into interger
-
-    n = 1
-
-    while n > 0:
-    
-        if time.localtime().tm_hour == int(hour) and time.localtime().tm_min == int(minutes) and time.localtime().tm_sec == int(second) and datetime.date.today() == shedule_date:
-        
-            os.startfile("C:\\Users\\KISHAN\\Music\\Chogada.mp3")    #Enter the path of a song or ringtone where it is placed in your system
-        
-            break
-    
-        else:
-        
-            n +=1
-            
-
-The user input should be in a format of hours: minutes: and then seconds. You will start listening to the song as you will reach the time that has been set. To test your code set the time 2 or 3 minutes later from the time you are giving the user input. 
-
-## 📌Summary
-This idea can be implemented in software applications also, so you now have an idea of what can be a good Python project other than just designing the User interface of an application.
+## 📌 Ideas to extend
+- Add a snooze option
+- Build a small Tkinter window for setting alarms
+- Support multiple alarms

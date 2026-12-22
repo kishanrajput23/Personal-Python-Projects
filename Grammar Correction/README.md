@@ -1,33 +1,37 @@
-# Grammar Correction Using Python🔥
+# Grammar Correction ✍️
 
-## 📌How to use Python for Grammar Correction?
+Tools like Grammarly fix spelling and grammar mistakes as you write. This script does the same in a few lines of Python using **LanguageTool**, a free and open-source grammar checker.
 
-- There are so many applications that help you to correct your grammatical mistakes while writing. Grammarly is one of the best examples of such applications. It can correct every error while writing and helps you to complete your articles, emails, or any piece of writing without any errors.
+## 📌 What you'll learn
+- Using a third-party library that talks to an online API
+- Handling errors from network services with `try` / `except`
 
-- So can we use Python for the task of grammar correction? Yes, we can! The Gingerit library in Python is an open-source library that contains all the features that Grammarly provides. You can easily install it by using the pip command; pip install gingerit. In the section below, I will take you through how to use the gingerit library for the task of Grammar correction using Python.
+## 📌 Requirements
+- Python 3.10+
+- `pip install -r requirements.txt` (installs `language-tool-python`)
+- An internet connection
 
+## 📌 How to run
+```bash
+cd "Grammar Correction"
+pip install -r requirements.txt
+python main.py
+```
 
-## 📌Grammar Correction With Python
+## 📌 Example
+```
+Enter your text: He go to school yesterday and buyed a apple.
+He goes to school yesterday and bought an apple.
+```
 
-- By using the gingerit library in Python you can eliminate all the grammatical mistakes, fix your spellings and punctuation errors and at the end, it helps you to enhance your text. Now let’s see how to use this library for the task of grammar correction using Python:
+## 📌 How it works
+- `LanguageToolPublicAPI("en-US")` connects to the free public LanguageTool server, so you don't need Java or a large download.
+- `tool.correct(text)` returns the text with every suggested fix applied.
+- The free API allows about 20 requests per minute. If you hit the limit or are offline, the script explains what happened instead of crashing.
 
-### Code:
+> **Note:** This project used the `gingerit` library before, but the service it depended on stopped working, so it was replaced with LanguageTool.
 
-    from gingerit.gingerit import GingerIt
-    
-    text = input("Entr your text ")
-    
-    corrected_text = GingerIt().parse(text)
-    
-    print(corrected_text['result'])
-    
-### Output:
-
-    Enter your text: My name are Kishan.
-    My name is Kishan.
-    
-- In the above code, I am first importing the GingerIt function from the gingerit library, then I am storing a sentence as user input in the variable ‘text’. Then I am initializing the GingerIt() function on the input text. This function returns a dictionary of the text and the result, so to print the final output, I have selected ‘result’ to show the corrected text.
-
-## 📌Summary
-
-- So this is how we can use Python to correct grammatical mistakes from any piece of text. The Gingerit library in Python can be used to enhance your writing by correcting all the mistakes in a few lines of code.
+## 📌 Ideas to extend
+- Show each mistake and its suggestions with `tool.check(text)` instead of fixing everything automatically
+- Check other languages, e.g. `LanguageToolPublicAPI("de-DE")`
+- Correct a whole text file

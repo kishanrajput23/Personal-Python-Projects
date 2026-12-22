@@ -1,41 +1,39 @@
-# Audio Book Using Python🔥
+# Audio Book 🎧
 
-An audiobook is a recording or voiceover of a book or other work read aloud. You can listen to audiobooks on any smartphone, tablet, computer, home speaker system, or in-car entertainment system. So, let's learn how to create an audiobook with Python.
+An audiobook is a book read aloud. This script turns any PDF into an audiobook by reading its text out loud, page by page, using your computer's text-to-speech voice.
 
-## 📌Let’s Create an Audiobook with Python
-- Python has a large collection of libraries due to the very active community which serves various purposes. Here we need to use two libraries **pyttsx3** and **PyPDF2** to create an audiobook with Python.
+## 📌 What you'll learn
+- Reading PDF files with **pypdf**
+- Offline text-to-speech with **pyttsx3**
+- Command-line arguments with `sys.argv`
 
-- Both the above libraries can be easily installed by using the pip command.
-  
-      pip install PyPDF2
-      pip install pyttsx3
-      
-## 📌Reading the PDF File
-PyPDF2 allows manipulation of pdf in memory. This python library is capable of tasks such as:
-- extract information about the document, such as title, author, etc.
-- document division by page
-- merge documents per page
-- cropping pages
-- merge multiple pages into one page
-- encrypt and decrypt PDF files
-- and more.
+## 📌 Requirements
+- Python 3.10+
+- `pip install -r requirements.txt` (installs `pypdf` and `pyttsx3`)
+- Linux only: install a speech engine, e.g. `sudo apt install espeak-ng`
 
-I will use this library to split the pdf file page by page, then read the text on each page, then send the text to the next step in the process to create an audiobook with Python.
+## 📌 How to run
+```bash
+cd "Audio Book"
+pip install -r requirements.txt
+python audio_book.py "path/to/book.pdf"
+```
+If you don't pass a path, the script asks for one.
 
-    import PyPDF2
-    pdfReader = PyPDF2.PdfFileReader(open('file.pdf', 'rb'))
+## 📌 Example
+```
+Reading page 1 of 12...
+Reading page 2 of 12...
+```
 
-The pyttsx3 library is capable of converting text to speech offline. The text that we read from a pdf is then fed as an input to the text-to-speech engine:
+## 📌 How it works
+1. `PdfReader(pdf_path)` opens the PDF, and `pdfReader.pages` gives every page.
+2. `page.extract_text()` gets the text of each page. Pages without text (for example scanned images) are skipped.
+3. `pyttsx3.init()` starts the speech engine; `say()` queues the text and `runAndWait()` speaks it.
 
-    import pyttsx3
-    speaker = pyttsx3.init()
-    
-Now the next step in the process is to loop the process for each page of the pdf file and stop the pyttsx3 speaker engine last:
+> **Note:** This project used `PyPDF2` before. Its `PdfFileReader`, `getPage()` and `extractText()` functions were removed, so it now uses `pypdf`, the maintained successor.
 
-    for page_num in range(pdfReader.numPages):
-        text =  pdfReader.getPage(page_num).extractText()
-        speaker.say(text)
-        speaker.runAndWait()
-    speaker.stop()
-    
-This is how we can build an audiobook with Python in a few lines of code.
+## 📌 Ideas to extend
+- Save the speech to an MP3 file with `engine.save_to_file()`
+- Let the user choose the start page, voice and speaking speed
+- Read scanned PDFs with OCR (e.g. `pytesseract`)

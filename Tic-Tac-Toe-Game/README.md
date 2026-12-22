@@ -1,28 +1,58 @@
 # Tic-Tac-Toe Game ❌⭕
 
-## What is this?
-A simple implementation of the classic Tic-Tac-Toe game playable in the console. It demonstrates board representation, win/draw detection, and player input handling.
+The classic two-player Tic-Tac-Toe game in the terminal. Players **X** and **O** take turns, and the game announces the winner or a tie, then offers a rematch.
 
-## How it works
-- The board is represented as a 3x3 grid (list of lists or flat list).
-- Two players alternate entering moves (X and O) by specifying a row/column or cell index.
-- After each move, the program checks for a winning line (three identical marks in a row/column/diagonal) or a draw.
+## 📌 What you'll learn
+- Storing a game board in a dictionary
+- Functions for repeated tasks (printing the board, announcing the winner)
+- Checking all eight winning lines
+- Validating moves and restarting a game
 
-**Main script:** `Tic-Tac-Toe-Game.py`
+## 📌 Requirements
+- Python 3.10+ (standard library only)
 
-### Example snippet
-```python
-# Represent board and check wins
-board = [' '] * 9
-def check_win(b, mark):
-	wins = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
-	return any(b[a]==b[b_]==b[c]==mark for a,b_,c in wins)
+## 📌 How to run
+```bash
+cd Tic-Tac-Toe-Game
+python Tic-Tac-Toe-Game.py
 ```
 
-### How to run
-1. Run: `python Tic-Tac-Toe-Game.py`
-2. Follow on-screen prompts to enter moves (e.g., cell number or row/col).
+## 📌 How to play
+The positions match a computer's number pad:
+```
+7|8|9
+-+-+-
+4|5|6
+-+-+-
+1|2|3
+```
+Type a number from 1 to 9 to place your mark there.
 
-## Summary
-Great beginner project to practice control flow, data structures, and game logic. Consider adding a single-player mode with a simple AI (minimax or heuristic) as an enhancement.
+## 📌 Example
+```
+X|X|
+-+-+-
+O|O|
+-+-+-
+ | |
+It's your turn, X. Move to which place (1-9)? 9
+X|X|X
+-+-+-
+O|O|
+-+-+-
+ | |
 
+Game Over.
+
+ **** X won. ****
+Do you want to play again? (y/n)
+```
+
+## 📌 How it works
+- `theBoard` maps each position (`'1'`–`'9'`) to `' '`, `'X'` or `'O'`.
+- After each valid move the game checks the 3 rows, 3 columns and 2 diagonals. If none is complete after 9 moves, it's a tie.
+- Typing something other than 1–9, or choosing a taken square, simply asks again.
+
+## 📌 Ideas to extend
+- Add a computer player (start with random moves, then try the minimax algorithm)
+- Keep a scoreboard across games

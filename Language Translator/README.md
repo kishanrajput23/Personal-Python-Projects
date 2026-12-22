@@ -1,23 +1,40 @@
 # Language Translator 🌐
 
-## What is this?
-A small Python utility that translates text between languages using available translation libraries or web APIs. This project demonstrates basic use of translation services and simple text input/output handling.
+A desktop translator app built with **Tkinter**. Type text on the left, choose a language, click **Translate**, and the translation appears on the right. It supports more than 100 languages.
 
-## How it works
-- The script accepts text input and a target language code (for example, `en` for English, `es` for Spanish).
-- It calls a translation backend (e.g., `googletrans` library or an HTTP API) to obtain a translated string and prints the result.
+## 📌 What you'll learn
+- Building a GUI with Tkinter: `Text` boxes, `ttk.Combobox` dropdowns and buttons
+- Using a translation library (**deep-translator**)
+- Falling back to a second service when the first one fails
 
-**Main script:** `python-language-translator.py`
+## 📌 Requirements
+- Python 3.10+
+- `pip install -r requirements.txt` (installs `deep-translator`)
+- An internet connection
+- Linux only: Tkinter may need `sudo apt install python3-tk`
 
-### Requirements
-- Python 3.x
-- A translation library such as `googletrans` (`pip install googletrans==4.0.0rc1`) or an API client if using an external service.
+## 📌 How to run
+```bash
+cd "Language Translator"
+pip install -r requirements.txt
+python python-language-translator.py
+```
 
-### How to run
-1. Install dependencies: `pip install googletrans==4.0.0rc1`
-2. Run: `python python-language-translator.py`
-3. Enter the text to translate and the target language code when prompted.
+## 📌 How to use
+1. Type or paste text in the **Enter Text** box.
+2. Choose the input language on the left, or keep **auto detect**.
+3. Choose the output language on the right and click **Translate**.
 
-## Summary
-This is a practical example for learning how to integrate third-party libraries and APIs in Python, and a handy small tool for quick translations. Consider adding error handling and support for language detection as improvements.
+## 📌 How it works
+- `GoogleTranslator().get_supported_languages(as_dict=True)` provides the list of languages for the dropdowns.
+- `GoogleTranslator(source=..., target=...).translate(text)` does the translation.
+- If Google is unavailable (for example because of rate limits), the app automatically tries the free **MyMemory** service instead. If both fail, a message is shown in the output box.
 
+> **Note:** This project used the `googletrans` library before. It is unofficial and often breaks, so it was replaced with `deep-translator`.
+
+## 📌 Ideas to extend
+- Add a button that swaps the input and output languages
+- Read the translation aloud with `pyttsx3`
+
+## 📌 Credits
+Based on the Project Gurukul language translator tutorial.

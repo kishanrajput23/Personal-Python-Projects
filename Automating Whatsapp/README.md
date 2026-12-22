@@ -1,22 +1,42 @@
 # Automating WhatsApp 📲
 
-## What is this?
-A utility script that demonstrates sending or scheduling messages on WhatsApp programmatically using libraries such as `pywhatkit` or browser automation via Selenium.
+Schedule a WhatsApp message from Python. The script opens WhatsApp Web in your browser at the chosen time and sends the message for you, using the **pywhatkit** library.
 
-## How it works
-- `pywhatkit` can send messages to contacts by opening WhatsApp Web in the browser and scheduling a short time later for the message to be sent.
-- Alternatively, Selenium can be used for more advanced interactions (login, browse UI, send media).
+## 📌 What you'll learn
+- Using a third-party automation library
+- Working with times using `datetime` and `timedelta`
+- Default values for optional input
 
-**Main script:** `Automate Whatsapp.py`
+## 📌 Requirements
+- Python 3.10+
+- `pip install -r requirements.txt` (installs `pywhatkit`)
+- A browser where you are logged in to [WhatsApp Web](https://web.whatsapp.com) (scan the QR code once)
 
-### Quick start
-1. Install dependencies: `pip install pywhatkit`
-2. Run: `python "Automate Whatsapp.py"` and follow prompts (you may need to scan WhatsApp Web QR once).
+## 📌 How to run
+```bash
+cd "Automating Whatsapp"
+pip install -r requirements.txt
+python "Automate Whatsapp.py"
+```
 
-### Security/note
-- This approach relies on WhatsApp Web behavior and may break if WhatsApp updates its UI.
-- Avoid automating actions that violate terms of service; use responsibly.
+## 📌 Example
+```
+Let's Automate Whatsapp!
+Phone number (with country code, e.g. +91...): +919876543210
+Message: Hello from Python!
+Send at (HH:MM, 24-hour) [18:42]:
+```
+Press Enter at the last question to send the message in 2 minutes.
 
-## Summary
-This project is great for learning simple automation, scheduling tasks, and interacting with web-based services using Python.
+## 📌 How it works
+- `pywhatkit.sendwhatmsg(phone, message, hour, minute)` waits until the given time, opens WhatsApp Web, types the message and sends it. The tab closes automatically afterwards.
+- The phone number **must include the country code** (for example `+91` for India).
+- WhatsApp Web needs a little time to load, so the time must be at least a minute or two in the future.
 
+## 📌 Notes
+- Don't use the mouse or keyboard while the message is being sent.
+- This relies on WhatsApp Web's layout, so it may stop working if WhatsApp changes it. Use it responsibly and don't spam.
+
+## 📌 Ideas to extend
+- Send the same message to a list of numbers from a CSV file
+- Send a message to a WhatsApp group with `pywhatkit.sendwhatmsg_to_group()`

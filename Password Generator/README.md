@@ -1,49 +1,44 @@
-# Password Generator🔥
+# Password Generator 🔐
 
-- To create a password with Python, we need to create a program that takes the length of the password and generates a random password of the same length apart from this our program also generates as many passwords as we want with same length.
+Generate as many strong random passwords as you want, at any length. Passwords use uppercase and lowercase letters, digits and symbols.
 
-## 📌Python Program to Generate Password
+## 📌 What you'll learn
+- Using the **`secrets`** module for security-sensitive randomness
+- Building strings from `string.ascii_letters` and `string.digits`
+- Validating numeric input
+- Loops and `''.join()`
 
-- To write a Python program to create a password, declare a string of numbers + uppercase + lowercase + special characters. Take a random sample of the string of a length given by the user
+## 📌 Requirements
+- Python 3.10+ (standard library only)
 
-**Code:**
+## 📌 How to run
+```bash
+cd "Password Generator"
+python "Password Generator.py"
+```
 
-    import random
-    print('Welcome to our Password Generator')
-    print('=================================')
- 
-    chars ='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*?0123456789'
+## 📌 Example
+```
+Welcome to our Password Generator
+=================================
+Amount of Password generate: 3
+Enter the length of Password Generate: 12
 
-    number =input('Amount of Password generate: ')
-    number =int(number)
+here is your Password
+PtYgj&mUh#Be
+l31iEl?2hpCh
+YgCfrL1s*pNx
+```
 
-    length =input('Enter the length of Password Generate: ')
-    length =int(length)
+## 📌 How it works
+1. `chars` contains every allowed character: `a-z`, `A-Z`, `0-9` and `!@#$%^&*?`.
+2. You choose how many passwords to make and how long each should be. Invalid input is asked again.
+3. Each character is picked with `secrets.choice(chars)`.
 
-    print('\nhere is your Password')
-    for pwd in range(number):
-        Passwords =''
-        for c in range(length):
-            Passwords += random.choice(chars)
-        print(Passwords)
-        
-**Output:**
+### Why `secrets` and not `random`?
+The `random` module is designed for games and simulations, and its output can be predicted. The `secrets` module uses your operating system's secure random generator, which is what Python recommends for passwords and tokens.
 
-    Welcome to our Password Generator
-    =================================
-    Amount of Password generate: 5
-    Enter the length of Password Generate: 8
-
-    here is your Password
-    ag#ZmCmM
-    0Kf?z*nl
-    *&U31t6W
-    0fyIC&#b
-    JFkDnOU^
-
-- In the above code, I first imported the random module in Python, then I asked for user input for the amount of the password he/she want. After that I asked for user input for the length of the password. Then I use a for loop here which should run as many times as many times we want amount of password generated.
-
-- Then in the for loop I created a variable named as "Passwords" and define it with blank string. Then again I'm using a for loop here which should run as many times as length of password we want. After that I stored the letters, numbers and special characters that I want to be considered while generating a password which will finally generate a random password and prints it.
-
-## 📌Summary
-- There are a few areas where the above code could be improved upon, but at a basic level, it meets many secure password generation requirements by today’s standards. As a newbie to Python or any other language, you should keep trying these types of programs as they help you explore more functions and in the long run will help you design your algorithms.
+## 📌 Ideas to extend
+- Guarantee at least one uppercase letter, digit and symbol in each password
+- Let the user exclude look-alike characters such as `l`, `1`, `O` and `0`
+- Copy the password to the clipboard with `pyperclip`

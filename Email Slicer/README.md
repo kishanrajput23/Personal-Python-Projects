@@ -1,38 +1,34 @@
-# Email Slicer🔥
+# Email Slicer ✉️
 
-- An Email slicer is a very useful program for separating the username and domain name of an email address. I will be explaining you how to write a program to create an Email Slicer with Python.
+An email slicer splits an email address into its **username** and **domain name**. For example, `codingbuddies2021@gmail.com` → username `codingbuddies2021`, domain `gmail.com`.
 
-## 📌Email Slicer with Python
-- To create an email slicer with Python, our task is to write a program that can retrieve the username and the domain name of the email. For example, let's take an email like "codingbuddies2021@gmail.com".
+## 📌 What you'll learn
+- String methods: `strip()`, `count()`, `index()`
+- String slicing (`text[:i]` and `text[i+1:]`)
+- Validating input with a loop
+- f-strings
 
-Here, **Username :** codingbuddies2021\
-      **Domain name :** gmail.com
-      
-- So we need to divide the email into two strings using ‘@’ as the separator. Let’s see how to separate the email and domain name with Python:
+## 📌 Requirements
+- Python 3.10+ (standard library only)
 
-**Code:**
-    
-    #taking email id from the user
-    emailId = input("Enter your email address ").strip()
+## 📌 How to run
+```bash
+cd "Email Slicer"
+python Email_Slicer.py
+```
 
-    #getting username from the email id
-    user_name = emailId[:emailId.index("@")]
+## 📌 Example
+```
+Enter your email address codingbuddies2021@gmail.com
+Your username is codingbuddies2021 and your domain name is gmail.com
+```
 
-    #getting domain name from the email id
-    domain_name = emailId[emailId.index("@")+1:]
+## 📌 How it works
+1. The input is stripped of extra spaces. If it doesn't contain exactly one `@` with text on both sides, the script asks again.
+2. `emailId.index("@")` finds the position of `@`.
+3. Everything **before** it is the username (`emailId[:index]`), and everything **after** it is the domain (`emailId[index + 1:]`).
 
-    #storing username and domain name in final output variable
-    final_output = f"Your username is {user_name} and your domain name is {domain_name}"
-
-    #printing final output
-    print(final_output)
-    
-**Output:**
-
-    Enter your email address codingbuddies2021@gmail.com
-    
-    Your username is codingbuddies2021 and your domain name is gmail.com
-
-- The code above is very simple and easy to understand. We take user input and use the strip function at the same time to remove white space if any. Then we are finding the index of ‘@’ symbol of the user input. Then we store the index into a variable known as domain_name to split the email into two parts; the user name and the domain.
-
-- Finally, we are just formatting to print the output. The above code can be enhanced with more ideas depending on your needs. As a beginner, you must try these types of programs to improve your coding skills. In the long run, it will also help you build your algorithms and increase your ability to think logically.
+## 📌 Ideas to extend
+- Use `emailId.split("@")` instead of slicing
+- Split the domain further into the name and extension (`gmail` and `com`)
+- Process a whole list of email addresses from a file

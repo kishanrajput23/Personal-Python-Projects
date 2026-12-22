@@ -1,43 +1,35 @@
-## Todo List Application ✅
+# Todo List Application ✅
 
-## What is this?
+A small desktop reminder app built with **Tkinter**. Add a task and a number of seconds; the list counts down, and when the time is up a pop-up reminds you of the task.
 
-A beginner-friendly GUI To-Do list application built with `tkinter`. The app lets users add tasks, set optional reminders/times, and manage (add/remove/mark done) tasks in a simple interface.
+## 📌 What you'll learn
+- Building a GUI with Tkinter: `Entry`, `Button`, `Listbox` and `messagebox`
+- Event-driven programming (button clicks and the Enter key)
+- Running code every second with `app.after()`
+- Validating input and showing error dialogs
 
-## How it works
+## 📌 Requirements
+- Python 3.10+ (standard library only)
+- Linux only: Tkinter may need `sudo apt install python3-tk`
 
-- The GUI is built with `tkinter` and provides input fields to add tasks and list widgets to display them.
-- Task entries can be added and removed during runtime; reminders can be implemented by checking task times and showing notifications.
-- The project demonstrates event-driven programming (button callbacks), simple state management, and basic input validation.
-
-**Main script:** `main.py`
-
-### Example usage
-
-1. Open a terminal inside the `Todo List Application` folder.
-2. Run: `python main.py`
-3. Use the GUI to add tasks and remove or mark them as completed.
-
-### Code snippet (conceptual)
-
-```python
-from tkinter import Tk, Listbox, Entry, Button
-
-def add_task():
-	task = entry.get()
-	if task:
-		listbox.insert('end', task)
-
-root = Tk()
-entry = Entry(root)
-listbox = Listbox(root)
-Button(root, text='Add', command=add_task).pack()
+## 📌 How to run
+```bash
+cd "Todo List Application"
+python main.py
 ```
 
-## Requirements
+## 📌 How to use
+1. Type the task in **Enter work to do**.
+2. Type the time in seconds in **Enter time (seconds)**, e.g. `60`.
+3. Click **Add task** (or press Enter). The task appears with a countdown, e.g. `[Drink water] Time left: 59 seconds`.
+4. When it reaches zero, a "Time for : Drink water" pop-up appears and the task is removed.
 
-- Python 3.x (no extra packages required for the basic GUI)
+## 📌 How it works
+- Each task is stored as `[text, seconds_left]` in the `tasks` list.
+- `real_time()` runs once a second using `app.after(1000, real_time)`. It reduces every countdown by one, removes finished tasks and shows their notifications.
+- Tkinter isn't thread-safe, so the app uses `after()` instead of background threads to update the window.
 
-## Summary
-
-This project is an excellent starting point to learn GUI programming and can be enhanced by adding persistent storage (JSON/SQLite), better validation, reminders/notifications, or packaging as an executable.
+## 📌 Ideas to extend
+- Enter times in minutes or as a clock time (e.g. `18:30`)
+- Save tasks to a JSON file so they survive a restart
+- Add a button to delete the selected task

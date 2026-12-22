@@ -1,50 +1,43 @@
-# BMI Calculator🔥
+# BMI Calculator ⚖️
 
-## 📌What is Body Mass Index (BMI)?
+**Body Mass Index (BMI)** is a measure of body weight relative to height. It is commonly used as a quick, inexpensive screening tool to classify people as underweight, healthy or overweight. This script calculates your BMI and tells you which category it falls into.
 
-- BMI is a measure of relative weight based on an individual’s mass and height. Today, Body Mass Index is commonly used to classify people as underweight, overweight, and even with obesity. Also, it is adopted by countries to promote healthy eating.
+## 📌 What you'll learn
+- Reading numbers with `float(input())` and validating them
+- Arithmetic with the `**` (power) operator
+- `if` / `elif` / `else` chains
+- Formatting numbers with f-strings (`{BMI:.2f}`)
 
-- BMI can be considered as an alternative for direct measurements of body fat. Besides, BMI is an inexpensive and easy-to-perform method of screening for weight classes that may cause health problems.
+## 📌 Requirements
+- Python 3.10+ (standard library only)
 
-## 📌BMI Calculator with Python
+## 📌 How to run
+```bash
+cd "BMI Calculator"
+python bmi_calculator.py
+```
 
-- The body mass index is calculated by dividing an individual’s weight in kilograms by their height in meters, then dividing the answer again by their height. Now let’s see how to create a BMI calculator with Python:
+## 📌 Example
+```
+Enter your height in centimeters (cms) 170
+Enter your weight in kg 67
+Your Body Mass Index is 23.18
+You are Healthy
+```
 
-### Code:
+## 📌 How it works
+BMI = weight (kg) ÷ height (m)². The height is entered in centimetres, so it is divided by 100 first.
 
-    height = float(input("Enter your height in centimeters (cms) "))
+| BMI | Result |
+|---|---|
+| 16 or less | Severely underweight |
+| up to 18.5 | Underweight |
+| up to 25 | Healthy |
+| up to 30 | Overweight |
+| above 30 | Severely overweight |
 
-    weight = float(input("Enter your weight in kg "))
+> BMI is only a rough guide and doesn't account for muscle mass, age or body shape.
 
-    height = height / 100
-
-    BMI = weight / (height ** 2)
-
-    print("Your Body Mass Index is ",BMI)
-
-    if BMI > 0:
-        if BMI <= 16:
-            print("You are severley underweight")
-
-        elif BMI <= 18:
-            print("You are underweight")
-
-        elif BMI <= 25:
-            print("You are Healthy")
-
-        elif BMI <= 30:
-            print("You are overweight")
-
-        else:
-            print("You are severley overweight")
-
-    else:
-        print("Please enter correct values") 
-        
-        
-### Output:
-
-    Enter your height in centimeters (cms) 170
-    Enter your Weight in Kg 67
-    Your Body Mass Index is 23.18339100346021
-    You are Healthy
+## 📌 Ideas to extend
+- Support feet/inches and pounds
+- Show the healthy weight range for the entered height

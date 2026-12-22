@@ -1,39 +1,33 @@
-# Acronym Generator🔥
+# Acronym Generator 🔤
 
-- An acronym is a short form of a word created by long words or phrases such as NLP for natural language processing.
+An acronym is a short form made from the first letters of the words in a phrase, such as **NLP** for *Natural Language Processing*. This script turns any sentence you type into its acronym.
 
-## 📌Create Acronyms using Python
+## 📌 What you'll learn
+- Taking user input with `input()`
+- Splitting text into words (here with a regular expression, so punctuation is ignored)
+- Looping over a list and building a string
 
-- To create acronyms using Python, you need to write a python program that generates a short form of a word from a given sentence. You can do this by splitting and indexing to get the first word and then combine it. Let’s see how to create an acronym using Python:
+## 📌 Requirements
+- Python 3.10+ (standard library only)
 
-**Code:**
+## 📌 How to run
+```bash
+cd "Acronym Generator"
+python acronym.py
+```
 
-    user_input = input("Enter your sentence: ")
+## 📌 Example
+```
+Enter your sentence: Portable Network Graphics
+PNG
+```
+Punctuation and hyphens are handled too: `state-of-the-art` → `SOTA`, `Hello, World!` → `HW`.
 
-    text = user_input.split()
+## 📌 How it works
+1. `re.findall(r"[^\W_]+", user_input)` returns every word made of letters or digits, skipping spaces, commas, hyphens and other punctuation.
+2. For each word we take the first character `word[0]`, make it uppercase with `.upper()`, and add it to `acronym`.
+3. If the sentence had no words at all, a friendly message is shown instead of an empty result.
 
-    acronym = ""
-
-    for i in text:
-        acronym += i[0].upper()
-
-    print(acronym)
-    
-**Output:**
-
-    Enter your sentence: artificial intelligence
-    
-    AI
-    
-    Enter your sentence: natural language processing
-    
-    NLP
-    
-- In the above code, I am first taking a string user input, then I am using the split() function in Python for splitting the sentence. Then I declared a new variable ‘acronym’ to store the actual acronym of a phrase.
-
-- Then at the end, I am running a for loop over the variable ‘text’ which represents the split of user input. While running the for loop we are storing the index value of i[0] of every word after a split and turning it into an uppercase format by using the upper() function.
-
-
-## 📌Summary
-
-- This is a great python program to test your logical skills. These types of programs contribute a lot to your coding interviews. So you should keep trying such programs to develop a good understanding of creating algorithms to perform well in your coding interviews.
+## 📌 Ideas to extend
+- Ignore small words like "of", "and" and "the" (e.g. *Bank of America* → **BA**)
+- Let the user choose whether to keep or skip those words

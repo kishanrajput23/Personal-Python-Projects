@@ -1,18 +1,43 @@
-# Stop Sign Detection 🚦
+# Stop Sign Detection 🛑
 
-## What is this?
-A computer vision demo that detects stop signs in images or live video using OpenCV and a Haar cascade (XML) classifier.
+Detects stop signs in an image using **OpenCV** and a pre-trained Haar cascade, then shows the image with a green box around each sign it finds.
 
-**Files:** `Stop_sign_detection.py`, `stop_data.xml`
+<img src="stop_recognition_output.png" alt="Detected stop sign with a green box" width="600">
 
-### How it works
-- The Haar cascade is loaded and applied to frames from an image or camera feed.
-- Detected regions are highlighted with bounding boxes.
+## 📌 What you'll learn
+- Loading images with OpenCV and converting colour spaces (BGR → RGB, grayscale)
+- Object detection with a Haar cascade (`stop_data.xml`)
+- Drawing rectangles and displaying images with **matplotlib**
 
-### How to run
-1. Install dependencies: `pip install opencv-python`
-2. Ensure `stop_data.xml` is present and run: `python Stop_sign_detection.py`
+## 📌 Requirements
+- Python 3.10+
+- `pip install -r requirements.txt` (installs `opencv-python` 4.x and `matplotlib`)
 
-## Summary
-A compact, practical example to learn object detection with classical CV techniques (Haar cascades) and to explore OpenCV video/image processing.
+> OpenCV 5 removed the Haar cascade classifier, so `requirements.txt` pins OpenCV to version 4.
 
+## 📌 How to run
+```bash
+cd "Stop Sign Detection"
+pip install -r requirements.txt
+python Stop_sign_detection.py
+```
+This uses the included `image.jpg`. To test your own picture:
+```bash
+python Stop_sign_detection.py path/to/your_photo.jpg
+```
+
+## 📌 Example
+```
+Stop signs found: 1
+```
+A window then opens showing the image with the detected sign boxed in green.
+
+## 📌 How it works
+1. The image is loaded and converted to grayscale (for detection) and RGB (for display).
+2. `cv2.CascadeClassifier('stop_data.xml')` loads a classifier trained to recognise stop signs.
+3. `detectMultiScale(..., minSize=(20, 20))` returns the position and size of every sign, ignoring tiny matches.
+4. A green rectangle is drawn around each one and matplotlib shows the result.
+
+## 📌 Ideas to extend
+- Detect stop signs live from your webcam
+- Save the result image with `cv2.imwrite()`

@@ -1,27 +1,40 @@
-# Print Colored Text with Python🔥
+# Print Colored Text 🌈
 
-In Python the Colorama module allows us to easily create colored terminal text and I will take you through a tutorial on how to print Colored Text with Python by using the Colorama module in Python.
+The **colorama** module makes it easy to print coloured text in the terminal, and it works on Windows, macOS and Linux.
 
-## 📌What is Colorama in Python?
-Using the Colorama module we can print colored text with Python. We can use it and call its built-in variables which are aliases for the desired ANSI codes. This makes our code more readable and works better with Windows command prompts after calling colorama.init() at the start of your script.
+<img src="Colorama.png" alt="Coloured text printed with colorama" width="700">
 
-The Colorama module offers three main formatting options: Fore, Back, and Style. These allow us to change the foreground or background text color and style. The colors available for the foreground and background are black, red, green, yellow, blue, magenta, cyan, and white.
+## 📌 What you'll learn
+- Installing and using a third-party module
+- Foreground colours (`Fore`), background colours (`Back`) and styles (`Style`)
 
-## 📌Print Colored Text with Python
-Traditionally, printing full-colour text to the terminal is accomplished by a series of escape characters on Linux or OS X systems. However, this will not work for Windows operating systems. Now let’s see how to print coloured text with Python using the Colorama module:
+## 📌 Requirements
+- Python 3.10+
+- `pip install -r requirements.txt` (installs `colorama`)
 
-**Code**
+## 📌 How to run
+```bash
+cd "Colored Text"
+pip install -r requirements.txt
+python Colored_Text.py
+```
 
-    import colorama
-    from colorama import Fore,Back,Style
-    colorama.init()
-    print(Fore.GREEN+"HELLO FRIENDS WELCOME TO OUR CODING BUDDIES CHANNEL")
-    print(Back.BLUE+"Hi Friends my name Kishan")
-    print(Fore.RED+Back.GREEN+"This Is Our Coding Buddies Channel")
-    print(Style.BRIGHT+"Do Like Share And Subscribe")
-**Output**
+## 📌 How it works
+Colorama provides readable names for the special ANSI codes that terminals use for colours:
 
-<img src="https://github.com/kishanrajput23/Personal-Python-Projects/blob/master/Colored%20Text/Colorama.png" alt="">
+| Option | Values |
+|---|---|
+| `Fore` (text colour) | `BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`, `MAGENTA`, `CYAN`, `WHITE` |
+| `Back` (background) | the same colours |
+| `Style` | `DIM`, `NORMAL`, `BRIGHT`, `RESET_ALL` |
 
-It is also possible to change other text properties using ANSI escape characters, for example, if we wanted to make the text darker or lighter. You can try ut out.
+```python
+print(Fore.RED + Back.GREEN + "This Is Our Coding Buddies Channel")
+```
+Colours stay on until you change them, so the script ends with `print(Style.RESET_ALL)` to return the terminal to normal.
 
+On Linux and macOS terminals understand these codes natively. On older Windows terminals, `colorama.init()` translates them so they still work.
+
+## 📌 Ideas to extend
+- Print a rainbow by cycling through the colours
+- Highlight errors in red and success messages in green in your other projects
