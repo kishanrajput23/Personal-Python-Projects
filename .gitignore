@@ -127,3 +127,15 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Files created when running the projects
+qrcode.png
+screenshot_*.png
+*.mp4
+Face Mask Detection/*.h5
+
