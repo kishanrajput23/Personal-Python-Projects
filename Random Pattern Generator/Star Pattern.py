@@ -46,3 +46,5 @@ x = 144   # exterior angle of each star
 angle = 18    # angle of rotation for the spiral 
   
 draw(n, x, angle)
+
+turtle.done()

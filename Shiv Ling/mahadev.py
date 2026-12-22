@@ -28,19 +28,6 @@ def round_rectangle(center_x,center_y,width,height,cornersize):
         turtle.end_fill()
     
 
-def round_rectangle(center_x,center_y,width,height,cornersize):
-    turtle.up()
-    turtle.goto(center_x-width/2+cornersize,center_y-height/2)
-    turtle.down()
-    for _ in range(2):
-        turtle.fillcolor("black")
-        turtle.begin_fill()
-        turtle.fd(width-2*cornersize)
-        turtle.circle(cornersize,90)
-        turtle.fd(height-2*cornersize)
-        turtle.circle(cornersize,90)
-        turtle.end_fill()
-        
 round_rectangle(0,0,200,300,80)   
 
 turtle.fillcolor('black')
