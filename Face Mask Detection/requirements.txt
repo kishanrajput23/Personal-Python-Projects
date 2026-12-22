@@ -1,0 +1,4 @@
+# OpenCV 5 removed CascadeClassifier (Haar cascades), so stay on OpenCV 4
+opencv-python>=4.5,<5
+tensorflow
+numpy

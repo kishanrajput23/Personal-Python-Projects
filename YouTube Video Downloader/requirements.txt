@@ -1,0 +1,2 @@
+# 'deno' installs the JavaScript runtime yt-dlp now needs for YouTube
+yt-dlp[default,deno]

@@ -1,0 +1,2 @@
+pyttsx3
+pypdf>=3.0
