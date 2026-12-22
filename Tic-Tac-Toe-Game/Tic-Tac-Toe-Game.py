@@ -16,14 +16,11 @@ board_keys = [key for key in theBoard]
     so that we can easily print the board everytime by calling this function. '''
 
 def printBoard(board):
-    metrix = f"""
-    board['7'] + '|' + board['8'] + '|' + board['9']
-    -+-+-
-    board['4'] + '|' + board['5'] + '|' + board['6']
-    -+-+-
-    board['1'] + '|' + board['2'] + '|' + board['3']
-    """"
-    print(metrix)
+    print(board['7'] + '|' + board['8'] + '|' + board['9'])
+    print('-+-+-')
+    print(board['4'] + '|' + board['5'] + '|' + board['6'])
+    print('-+-+-')
+    print(board['1'] + '|' + board['2'] + '|' + board['3'])
 
 #lets define a win function in order not to write it all over again when checking who won.
 def win_message(winner):
@@ -37,16 +34,21 @@ def game():
     turn = 'X'
     count = 0
 
-    for i in range(10):
+    # The positions match a number pad: 7 8 9 on top, 4 5 6 in the middle, 1 2 3 at the bottom.
+    while True:
         printBoard(theBoard)
 
-        move = input(f"It's your turn, {turn}. Move to which place?")        
+        move = input(f"It's your turn, {turn}. Move to which place (1-9)? ").strip()
+
+        if move not in theBoard:
+            print("Please enter a number from 1 to 9.")
+            continue
 
         if theBoard[move] == ' ':
             theBoard[move] = turn
             count += 1
         else:
-            print("That place is already filled.\nMove to which place?")
+            print("That place is already filled.")
             continue
 
         # Now we will check if player X or O has won,for every move after 5 moves. 
@@ -78,7 +80,9 @@ def game():
 
         # If neither X nor O wins and the board is full, we'll declare the result as 'tie'.
         if count == 9:
-            print("\nGame Over.\nIt's a Tie!!")                
+            printBoard(theBoard)
+            print("\nGame Over.\nIt's a Tie!!")
+            break
 
         # Now we have to change the player after every move.
         if turn == 'X':
@@ -87,7 +91,7 @@ def game():
             turn = 'X'        
     
     # Now we will ask if player wants to restart the game or not.
-    restart = input("Do want to play Again?(y/n) ")
+    restart = input("Do you want to play again? (y/n) ")
     if restart in ('y', 'Y'):  
         for key in board_keys:
             theBoard[key] = " "

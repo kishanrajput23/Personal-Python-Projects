@@ -15,13 +15,13 @@ class Board:
                 number = x * 8 + y
                 pos = [x, y]
                 
-                # if (y == 1):
-                #     occ = Pawn(pos,"White")
-                #     self.players[0].pieces.append(occ)
-                # elif (y == 6):
-                #     occ = Pawn(pos,"Black")
-                #     self.players[1].pieces.append(occ)
-                if (y == 0):
+                if (y == 1):
+                    occ = Pawn(pos,"White")
+                    self.players[0].pieces.append(occ)
+                elif (y == 6):
+                    occ = Pawn(pos,"Black")
+                    self.players[1].pieces.append(occ)
+                elif (y == 0):
                     occ = self.populateKingRow(0,pos,"White")
                     self.players[0].pieces.append(occ)
                 elif (y == 7):
@@ -169,7 +169,7 @@ class Piece:
                 squareDif = [square.position[0] - king.position[0], 
                 square.position[1] - king.position[1]]
                 #If square in the same diagonal
-                if self.samePolarity(posDif[0], squareDif[0]) and samePolarity(posDif[1], squareDif[1]):
+                if self.samePolarity(posDif[0], squareDif[0]) and self.samePolarity(posDif[1], squareDif[1]):
                     return False                
                 if posDif[0] > 0:   #if piece is right of King
                   incrementX = 1
