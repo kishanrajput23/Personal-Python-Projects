@@ -1,0 +1,42 @@
+name: Bug report
+description: A project doesn't work as described in its README
+labels: ["bug"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Which project?
+      placeholder: e.g. Tic-Tac-Toe-Game
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you run or type, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Full error message
+      description: Paste the complete terminal output, including the traceback.
+      render: shell
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python --version`
+      placeholder: Python 3.12.1
+    validations:
+      required: true

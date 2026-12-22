@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to run a project
+    url: https://github.com/kishanrajput23/Personal-Python-Projects#-getting-started
+    about: Setup steps are in the main README, and each project folder has its own README.

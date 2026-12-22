@@ -1,0 +1,30 @@
+name: New project idea
+description: Suggest a new beginner/intermediate project or an improvement to an existing one
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is the idea?
+      description: What would the project do, and what would someone learn by building it?
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options:
+        - Beginner
+        - Intermediate
+        - Advanced
+  - type: input
+    id: packages
+    attributes:
+      label: Packages needed (if any)
+      placeholder: e.g. requests, tkinter (built in)
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to build this myself
