@@ -1,10 +1,17 @@
-user_input = input("Enter your sentence ")
+import re
 
-text = user_input.split()
+user_input = input("Enter your sentence: ")
+
+# Split on anything that isn't a letter or digit, so punctuation and hyphens are ignored:
+# "Portable Network Graphics!" -> PNG, "state-of-the-art" -> SOTA
+words = re.findall(r"[^\W_]+", user_input)
 
 acronym = ""
 
-for i in text:
-    acronym += i[0].upper()
+for word in words:
+    acronym += word[0].upper()
 
-print(acronym)
+if acronym:
+    print(acronym)
+else:
+    print("Please enter a sentence that contains at least one word.")

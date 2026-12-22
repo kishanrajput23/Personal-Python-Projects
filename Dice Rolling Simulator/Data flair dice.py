@@ -1,3 +1,4 @@
+import os
 import tkinter
 from PIL import Image, ImageTk
 import random
@@ -18,7 +19,9 @@ l1 = tkinter.Label(root, text="Hello from Data Flair!", fg = "light green",
 l1.pack()
 
 # images
-dice = ['die1.png', 'die2.png', 'die3.png', 'die4.png', 'die5.png', 'die6.png']
+# full paths so the script works from any folder (and on case-sensitive systems like Linux)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+dice = [os.path.join(BASE_DIR, f'die{n}.PNG') for n in range(1, 7)]
 # simulating the dice with random numbers between 0 to 6 and generating image
 image1 = ImageTk.PhotoImage(Image.open(random.choice(dice)))
 

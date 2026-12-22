@@ -7,7 +7,12 @@ cpu_score = 0
 player_score = 0
 
 while True:
-    player = input("Enter your choice ").capitalize()
+    player = input("Enter your choice (Rock/Paper/Scissor, or End to quit) ").strip().capitalize()
+    if player == "Scissors":
+        player = "Scissor"
+    if player not in choices and player != "End":
+        print("Invalid choice. Please type Rock, Paper, Scissor or End.")
+        continue
 
     computer = random.choice(choices)
 

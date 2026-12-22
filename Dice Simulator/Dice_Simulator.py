@@ -1,8 +1,8 @@
 import random
 
-user = input("Do you want to roll the dice ")
+user = input("Do you want to roll the dice? (y/n) ").strip().lower()
 
-while user == "y":
+while user in ("y", "yes"):
 
     k = random.randint(1,6)
     
@@ -48,4 +48,4 @@ while user == "y":
         print("| 0      0 |")
         print(" ---------- ")
 
-    user = input("Do you want to roll again the dice ")
+    user = input("Do you want to roll the dice again? (y/n) ").strip().lower()

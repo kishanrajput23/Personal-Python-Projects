@@ -35,7 +35,9 @@ print("Computer Choosed already from Rock('r') or Paper('p') or Scissor('s')")
 
 print("Now your turn to choose")
 
-user_input = input("Choose from Rock('r') or Paper('p') or Scissor('s') ")  #taking input from the user
+user_input = input("Choose from Rock('r') or Paper('p') or Scissor('s') ").strip().lower()  #taking input from the user
+while user_input not in ("r", "p", "s"):
+    user_input = input("Please type r, p or s: ").strip().lower()
 
 # It shows the user what computer choose from rock, paper or scissor.
 print("Computer choosed " + computer_choose)    
